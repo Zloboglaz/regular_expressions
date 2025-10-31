@@ -44,10 +44,21 @@ for row in contacts_list[1:]:
     temp_list += row[3:5]
 
     # Обработка номера телефона
-    pattern = r"(\+7|8)\s?[\s\(]?(\d{3})[\s\)\-]?\s?(\d{3})[\-]?(\d{2})[\s\-]?(\d{2})\s?\(?(доб.)?\s?(\d{4})?\)?"
-    need_pattern = r"+7(\2)\3-\4-\5 \6\7"
-    formated_phone = re.sub(pattern, need_pattern, row[5])
-    temp_list.append(formated_phone.strip())
+
+    # pattern = r"(\+7|8)\s?[\s\(]?(\d{3})[\s\)\-]?\s?(\d{3})[\-]?(\d{2})[\s\-]?(\d{2})\s?\(?(доб.)?\s?(\d{4})?\)?"
+    # need_pattern = r"+7(\2)\3-\4-\5 \6\7"
+    # formated_phone = re.sub(pattern, need_pattern, row[5])
+    # temp_list.append(formated_phone.strip())
+
+    phone = row[5]
+    phone_pattern = r"(\+7|8)\s?[\s\(]?(\d{3})[\s\)\-]?\s?(\d{3})[\-]?(\d{2})[\s\-]?(\d{2})"
+    need_phone_pattern = r"+7(\2)\3-\4-\5"
+    phone = re.sub(phone_pattern, need_phone_pattern, phone)
+
+    ext_pattern = r"\s\(?(доб.)?\s?(\d{4})?\)?"
+    need_ext_pattern = r" \1\2"
+    phone = re.sub(ext_pattern, need_ext_pattern, phone)
+    temp_list.append(phone)
 
     # Добавление email
     temp_list.append(row[6])
@@ -57,7 +68,7 @@ for row in contacts_list[1:]:
     correct_contact_list = to_group_list(correct_contact_list, temp_list)
 
 
-# TODO 2: сохраните получившиеся данные в другой файл
+# # TODO 2: сохраните получившиеся данные в другой файл
 # Запись файла в формате CSV
 with open("phonebook.csv", "w", encoding="utf-8", newline='') as f:
   writer = csv.writer(f, delimiter=',')
